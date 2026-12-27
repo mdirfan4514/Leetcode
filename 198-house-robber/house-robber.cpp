@@ -1,14 +1,15 @@
 class Solution {
 public:
-    int helper(vector<int>& nums, int i,int n, vector<int>& dp){
-        if(i == n-1) return nums[i];
-        if(i == n-2) return max(nums[n-1],nums[n-2]);
-        if(dp[i] != -1) return dp[i];
-        return dp[i] = max((nums[i] + helper(nums,i+2,n,dp)), (0 + helper(nums,i+1,n,dp)));
-    }
     int rob(vector<int>& nums) {
         int n = nums.size();
-        vector<int> dp(n,-1);
-        return helper(nums, 0, n, dp);
+        if(n == 1) return nums[0];
+        if(n == 2) return max(nums[0],nums[1]);
+        int dp[n];
+        dp[n-1] = nums[n-1];
+        dp[n-2] = max(nums[n-1],nums[n-2]);
+        for(int i = n-3; i >= 0; i--){
+            dp[i] = max(dp[i+1], (nums[i]+dp[i+2]));
+        }
+        return dp[0];
     }
 };
